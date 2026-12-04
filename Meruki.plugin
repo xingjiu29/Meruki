@@ -6,15 +6,15 @@
 #!loon_version=3.5.3(1014)
 
 [Argument]
-guides = switch,true,tag=隐藏首页「日淘攻略」
-experiences = switch,true,tag=隐藏首页「购物体验」
-zones = switch,true,tag=隐藏相机专区 / 明星专区 / 分类专区
-goods = switch,true,tag=隐藏首页商品瀑布流
-coupon = switch,true,tag=隐藏卡券中心与购物车优惠券
-hotsearch = switch,true,tag=隐藏搜索页热搜词
+guides = switch,true,type=boolean,tag=隐藏首页「日淘攻略」
+experiences = switch,true,type=boolean,tag=隐藏首页「购物体验」
+zones = switch,true,type=boolean,tag=隐藏相机专区 / 明星专区 / 分类专区
+goods = switch,true,type=boolean,tag=隐藏首页商品瀑布流
+coupon = switch,true,type=boolean,tag=隐藏卡券中心与购物车优惠券
+hotsearch = switch,true,type=boolean,tag=隐藏搜索页热搜词
 
 [Script]
-http-response ^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\. script-path=https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js?v=5, requires-body=true, binary-body-mode=false, timeout=30, tag=挖煤姬去广告
+response if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\./ then script("https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js?v=6", {${guides},${experiences},${zones},${goods},${coupon},${hotsearch}}) with requires_body=true, tag=挖煤姬去广告
 
 [MitM]
 hostname = app.meruki.cn, h5.meruki.cn, web.doorzo.cn
