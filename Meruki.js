@@ -6,10 +6,16 @@ function parseArg() {
   }
 }
 const arg = parseArg();
-function on(key) {
-  const v = arg[key];
-  if (v === undefined || v === null || v === "") return true;
+function isOn(v) {
   return v === "1" || v === 1 || v === true || v === "true";
+}
+function on(keyword) {
+  let found = null;
+  Object.keys(arg).forEach(function (k) {
+    if (k === keyword || k.indexOf(keyword) >= 0) found = arg[k];
+  });
+  if (found === null) return true;
+  return isOn(found);
 }
 function rpcName(url) {
   const m = url.match(/[?&]n=([A-Za-z0-9_.]+)/);
@@ -24,12 +30,12 @@ try {
   return;
 }
 const OPT = {
-  guides: on("guides"),
-  exp: on("experiences"),
-  zone: on("zones"),
-  goods: on("goods"),
-  coupon: on("coupon"),
-  hot: on("hotsearch"),
+  guides: on("日淘攻略"),
+  exp: on("购物体验"),
+  zone: on("分区专区"),
+  goods: on("商品流"),
+  coupon: on("卡券中心"),
+  hot: on("热搜词"),
 };
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
   const d = j.data;
@@ -45,11 +51,6 @@ if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
         return !/相机|明星|专区|动漫周边/.test(JSON.stringify(x || {}));
       });
     }
-  }
-  if (Array.isArray(d.modules)) {
-    d.modules = d.modules.filter(function (m) {
-      return !/相机专区|明星专区|相机|明星/.test(JSON.stringify(m || {}));
-    });
   }
 }
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeGoods" && OPT.goods) {
@@ -77,11 +78,8 @@ if (name === "Sig.Front.AppFront.GetCoupons" && OPT.coupon) {
   j.data = [];
   j.couponNum = 0;
 }
-if (name === "Sig.Front.SubSite.App.GetHotSearchV1" && opt_hot()) {
+if (name === "Sig.Front.SubSite.App.GetHotSearchV1" && OPT.hot) {
   j.data = [];
-}
-function opt_hot() {
-  return OPT.hot;
 }
 if (name === "Sig.Front.AppFront.GetOpenAd") {
   j.data = null;
