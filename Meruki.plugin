@@ -1,0 +1,13 @@
+#!name=挖煤姬去广告
+#!desc=去掉开屏广告、优惠券弹窗/横滑、热搜词；首页轮播需按数据键名追加
+#!author=杏九
+#!tag=去广告
+#!loon_version=3.5.3(1014)
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.AppFront\.GetOpenAd/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.SubSite\.App\.GetHotSearchV1/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.AppFront\.GetCoupons/i then reject_dict(200)
+
+[MitM]
+hostname = app.meruki.cn, h5.meruki.cn, web.doorzo.cn
