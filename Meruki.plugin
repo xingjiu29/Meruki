@@ -14,7 +14,7 @@ coupon = switch,true,type=boolean,tag=隐藏卡券中心与购物车优惠券
 hotsearch = switch,true,type=boolean,tag=隐藏搜索页热搜词
 
 [Script]
-response if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\./ then script("https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js?v=6", {${guides},${experiences},${zones},${goods},${coupon},${hotsearch}}) with requires_body=true, tag=挖煤姬去广告
+response if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\./ then script("https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js", {${guides}, ${experiences}, ${zones}, ${goods}, ${coupon}, ${hotsearch}}) with requires_body=true, tag="挖煤姬去广告"
 
 [MitM]
 hostname = app.meruki.cn, h5.meruki.cn, web.doorzo.cn
