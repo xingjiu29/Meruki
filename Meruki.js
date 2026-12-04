@@ -6,10 +6,9 @@ function parseArg() {
   }
 }
 const arg = parseArg();
-function on(key, def) {
-  if (def === undefined) def = true;
+function on(key) {
   const v = arg[key];
-  if (v === undefined || v === null || v === "") return def;
+  if (v === undefined || v === null || v === "") return true;
   return v === true || v === "true" || v === "1" || v === 1;
 }
 function rpcName(url) {
@@ -25,12 +24,12 @@ try {
   return;
 }
 const OPT = {
-  guides: on("日淘攻略"),
-  exp: on("购物体验"),
-  zone: on("分区专区"),
-  goods: on("首页商品流"),
-  coupon: on("卡券中心"),
-  hot: on("热搜词"),
+  guides: on("隐藏日淘攻略"),
+  exp: on("隐藏购物体验"),
+  zone: on("隐藏分区专区"),
+  goods: on("隐藏商品流"),
+  coupon: on("隐藏卡券中心"),
+  hot: on("隐藏热搜词"),
 };
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
   const d = j.data;
