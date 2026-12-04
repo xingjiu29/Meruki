@@ -6,12 +6,13 @@
 #!loon_version=3.5.3(1014)
 
 [Argument]
-隐藏日淘攻略 = true, 开启后隐藏首页「日淘攻略」
-隐藏购物体验 = true, 开启后隐藏首页「购物体验」
-隐藏分区专区 = true, 开启后隐藏相机专区 / 明星专区 / 分类专区
-隐藏商品流 = true, 开启后隐藏首页商品瀑布流
-隐藏卡券中心 = true, 开启后隐藏卡券中心与购物车优惠券
-隐藏热搜词 = true, 开启后隐藏搜索页热搜词
+
+guides = switch,true,tag=隐藏首页「日淘攻略」
+experiences = switch,true,tag=隐藏首页「购物体验」
+zones = switch,true,tag=隐藏相机专区 / 明星专区 / 分类专区
+goods = switch,true,tag=隐藏首页商品瀑布流
+coupon = switch,true,tag=隐藏卡券中心与购物车优惠券
+hotsearch = switch,true,tag=隐藏搜索页热搜词
 
 [Script]
 http-response ^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\. script-path=https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js, requires-body=true, binary-body-mode=false, timeout=30, tag=挖煤姬去广告
