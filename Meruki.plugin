@@ -1,15 +1,20 @@
 #!name=挖煤姬去广告
-#!desc=移除开屏广告、弹窗广告、搜索页热搜词
+#!desc=移除广告 支持自定义界面
 #!author=杏九
 #!tag=去广告
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/00/d2/a500d2d7-8be6-c418-e1ed-cba7a66de0ac/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg
 #!loon_version=3.5.3(1014)
 
-[Rewrite]
-request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.AppFront\.GetOpenAd/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.SubSite\.App\.GetHotSearchV1/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.SubSite\.AppMercari\.GetHomeInfoV2/i then response.json.delete(["data.ads", "data.banners0", "data.banners1", "data.banners2", "data.banners3", "data.coupons"])
-request if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.AppFront\.GetCoupons/i then reject_dict(200)
+[Argument]
+日淘攻略 = true, 首页「日淘攻略」, 开关
+购物体验 = true, 首页「购物体验」, 开关
+分区专区 = true, 相机专区 / 明星专区 / 分类专区, 开关
+首页商品流 = true, 首页商品瀑布流, 开关
+卡券中心 = true, 卡券中心 + 购物车优惠券, 开关
+热搜词 = true, 搜索页热搜词, 开关
+
+[Script]
+http-response ^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\. script-path=https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js, requires-body=true, binary-body-mode=false, timeout=30, tag=挖煤姬去广告
 
 [MitM]
 hostname = app.meruki.cn, h5.meruki.cn, web.doorzo.cn
