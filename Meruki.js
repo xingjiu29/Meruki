@@ -9,7 +9,7 @@ const arg = parseArg();
 function on(key) {
   const v = arg[key];
   if (v === undefined || v === null || v === "") return true;
-  return v === true || v === "true" || v === "1" || v === 1;
+  return v === "1" || v === 1 || v === true || v === "true";
 }
 function rpcName(url) {
   const m = url.match(/[?&]n=([A-Za-z0-9_.]+)/);
@@ -24,12 +24,12 @@ try {
   return;
 }
 const OPT = {
-  guides: on("隐藏日淘攻略"),
-  exp: on("隐藏购物体验"),
-  zone: on("隐藏分区专区"),
-  goods: on("隐藏商品流"),
-  coupon: on("隐藏卡券中心"),
-  hot: on("隐藏热搜词"),
+  guides: on("guides"),
+  exp: on("experiences"),
+  zone: on("zones"),
+  goods: on("goods"),
+  coupon: on("coupon"),
+  hot: on("hotsearch"),
 };
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
   const d = j.data;
@@ -77,8 +77,11 @@ if (name === "Sig.Front.AppFront.GetCoupons" && OPT.coupon) {
   j.data = [];
   j.couponNum = 0;
 }
-if (name === "Sig.Front.SubSite.App.GetHotSearchV1" && OPT.hot) {
+if (name === "Sig.Front.SubSite.App.GetHotSearchV1" && opt_hot()) {
   j.data = [];
+}
+function opt_hot() {
+  return OPT.hot;
 }
 if (name === "Sig.Front.AppFront.GetOpenAd") {
   j.data = null;
