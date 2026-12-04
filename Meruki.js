@@ -6,15 +6,18 @@ function parseArg() {
   }
 }
 const arg = parseArg();
+console.log("MERUKI_ARG=" + JSON.stringify(arg));
 function isOn(v) {
-  return v === "1" || v === 1 || v === true || v === "true";
+  if (v === "0" || v === 0 || v === false || v === "false") return false;
+  return true;
 }
-function on(keyword) {
-  let found = null;
+function on(key, keyword) {
+  if (Object.prototype.hasOwnProperty.call(arg, key)) return isOn(arg[key]);
+  let found;
   Object.keys(arg).forEach(function (k) {
-    if (k === keyword || k.indexOf(keyword) >= 0) found = arg[k];
+    if (keyword && k.indexOf(keyword) >= 0) found = arg[k];
   });
-  if (found === null) return true;
+  if (found === undefined) return true;
   return isOn(found);
 }
 function rpcName(url) {
@@ -30,27 +33,24 @@ try {
   return;
 }
 const OPT = {
-  guides: on("日淘攻略"),
-  exp: on("购物体验"),
-  zone: on("分区专区"),
-  goods: on("商品流"),
-  coupon: on("卡券中心"),
-  hot: on("热搜词"),
+  guides: on("guides", "攻略"),
+  exp: on("experiences", "体验"),
+  zone: on("zones", "专区"),
+  goods: on("goods", "商品"),
+  coupon: on("coupon", "卡券"),
+  hot: on("hotsearch", "热搜"),
 };
+console.log("MERUKI_OPT=" + JSON.stringify(OPT) + " name=" + name);
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
   const d = j.data;
-  ["ads", "banners0", "banners1", "banners2", "banners3", "coupons"].forEach(function (k) {
+  ["ads", "banners0", "banners1", "banners2", "banners3", "coupons", "newbie"].forEach(function (k) {
     delete d[k];
   });
   if (OPT.guides) delete d.guides;
   if (OPT.exp) delete d.experiences;
   if (OPT.zone) {
     delete d.category_zones;
-    if (Array.isArray(d.searchCat)) {
-      d.searchCat = d.searchCat.filter(function (x) {
-        return !/相机|明星|专区|动漫周边/.test(JSON.stringify(x || {}));
-      });
-    }
+    d.searchCat = [];
   }
 }
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeGoods" && OPT.goods) {
