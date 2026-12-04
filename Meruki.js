@@ -1,25 +1,36 @@
-const arg = $argument || {};
-console.log("MERUKI_ARG=" + JSON.stringify(arg));
-function flag(v) {
-  if (v === undefined || v === null || v === "") return true;
+var A = (typeof $argument === "object" && $argument) ? $argument : {};
+var CONFIG = {
+  guides: true,
+  experiences: true,
+  zones: true,
+  goods: true,
+  coupon: true,
+  hotsearch: true
+};
+function pick(key) {
+  if (A[key] === undefined || A[key] === null || A[key] === "") {
+    return CONFIG[key] !== false;
+  }
+  var v = A[key];
   if (v === false || v === "false" || v === 0 || v === "0") return false;
   return true;
 }
-const OPT = {
-  guides: flag(arg.guides),
-  exp: flag(arg.experiences),
-  zone: flag(arg.zones),
-  goods: flag(arg.goods),
-  coupon: flag(arg.coupon),
-  hot: flag(arg.hotsearch),
+var OPT = {
+  guides: pick("guides"),
+  exp: pick("experiences"),
+  zone: pick("zones"),
+  goods: pick("goods"),
+  coupon: pick("coupon"),
+  hot: pick("hotsearch")
 };
+console.log("MERUKI_ARG=" + JSON.stringify(A));
 console.log("MERUKI_OPT=" + JSON.stringify(OPT));
 function rpcName(url) {
-  const m = url.match(/[?&]n=([A-Za-z0-9_.]+)/);
+  var m = url.match(/[?&]n=([A-Za-z0-9_.]+)/);
   return m ? m[1] : "";
 }
-const name = rpcName($request.url);
-let j;
+var name = rpcName($request.url);
+var j;
 try {
   j = JSON.parse($response.body);
 } catch (e) {
@@ -27,7 +38,7 @@ try {
   throw new Error("json parse failed");
 }
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
-  const d = j.data;
+  var d = j.data;
   ["ads", "banners0", "banners1", "banners2", "banners3", "coupons", "newbie"].forEach(function (k) {
     delete d[k];
   });
@@ -39,18 +50,18 @@ if (name === "Sig.Front.SubSite.AppMercari.GetHomeInfoV2" && j.data) {
   }
 }
 if (name === "Sig.Front.SubSite.AppMercari.GetHomeGoods" && OPT.goods) {
-  const d = j.data;
-  if (Array.isArray(d)) {
+  var g = j.data;
+  if (Array.isArray(g)) {
     j.data = [];
-  } else if (d && typeof d === "object") {
-    Object.keys(d).forEach(function (k) {
-      if (Array.isArray(d[k])) d[k] = [];
+  } else if (g && typeof g === "object") {
+    Object.keys(g).forEach(function (k) {
+      if (Array.isArray(g[k])) g[k] = [];
     });
     ["hasMore", "hasNext", "has_next"].forEach(function (k) {
-      if (k in d) d[k] = false;
+      if (k in g) g[k] = false;
     });
     ["total", "count", "totalCount"].forEach(function (k) {
-      if (k in d) d[k] = 0;
+      if (k in g) g[k] = 0;
     });
   } else {
     j.data = [];
